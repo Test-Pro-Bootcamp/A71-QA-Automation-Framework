@@ -3,24 +3,26 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.LoginPage;
 
 import java.time.Duration;
 
-public class LoginTests extends BaseTest {
-    @Test
-    public void navigationToLoginPage() {
+    public class LoginTests extends BaseTest {
 
-//      Added ChromeOptions argument below to fix websocket error
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
 
-        WebDriver driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-        // TODO: Fix the URL if the test fails
-        String url = "htpps://qa.koel.app/";
-        driver.get(url);
-        Assert.assertEquals(driver.getCurrentUrl(), url);
-        driver.quit();
+        @Test
+        public void testLogin() throws InterruptedException {
+
+            LoginPage lp = new LoginPage(driver); // Initialize the LoginPage with the driver from BaseTest
+
+            lp.login("sana.iftikhar@testpro.io","abcd1234");
+
+            Assert.assertTrue(lp.isLogin(),"Login was NOT successful!");
+
+        }
+
+
+
     }
-}
+
