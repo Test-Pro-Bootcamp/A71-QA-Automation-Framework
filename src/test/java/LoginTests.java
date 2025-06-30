@@ -1,4 +1,6 @@
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
@@ -8,19 +10,15 @@ import java.time.Duration;
 
 public class LoginTests extends BaseTest {
     @Test
+    public void deletePlayList() throws InterruptedException{
+        WebElement delete = driver.findElement(By.xpath("//section[@id='playlists']//li[@data-testid=\"playlist-context-menu-delete-105018\"]"));
+        delete.click();
+    }
+
+
     public void navigationToLoginPage() {
 
-//      Added ChromeOptions argument below to fix websocket error
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
-
-        WebDriver driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-
-        // TODO: Fix the URL if the test fails
-        String url = "htpps://qa.koel.app/";
-        driver.get(url);
         Assert.assertEquals(driver.getCurrentUrl(), url);
-        driver.quit();
+
     }
 }
