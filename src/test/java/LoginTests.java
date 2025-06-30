@@ -1,24 +1,33 @@
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.time.Duration;
-
 public class LoginTests extends BaseTest {
-    @Test
-    public void deletePlayList() throws InterruptedException{
-        WebElement delete = driver.findElement(By.xpath("//section[@id='playlists']//li[@data-testid=\"playlist-context-menu-delete-105018\"]"));
-        delete.click();
-    }
+    @Test (enabled = true, priority = 0, description = "login with invalid email and valid password")
+    public void loginInvalidemailValidPassword(){
 
-
-    public void navigationToLoginPage() {
+        provideEmail("Inavlid@testpro.io");
+        providePassword("BabyboiAz1!");
+//    public void navigationToLoginPage() {
 
         Assert.assertEquals(driver.getCurrentUrl(), url);
 
+        @Test (enabled = true, priority = 1, description = "Login with valid email and valid password")
+        public void loginValidEmailPassword(){
+
+            provideEmail("akima.gordon@testpro.io");
+            providePassword("BabyboiAz1!");
+            clickSubmit();
+            isAvatarDisplayed();
+        }
     }
+    @Test(dataProvider = "IncorrectLoginData")
+    public void NegativeTesting(String email, String password) throws InterruptedException{
+        provideEmail(email);
+        providePassword(password);
+        clickSubmit();
+        Thread.sleep(2000);
+
+        Assert.assertEquals(driver.getCurrentUrl(),url);
+    }
+
 }
