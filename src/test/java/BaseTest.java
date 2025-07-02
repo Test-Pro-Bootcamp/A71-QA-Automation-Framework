@@ -12,9 +12,9 @@ import org.testng.annotations.*;
 import java.time.Duration;
 
 public class BaseTest {
-    public WebDriver driver = null;
-    public String url = null;
-    WebDriverWait wait;
+    public static WebDriver driver = null;
+    public static String url = null;
+    public static WebDriverWait wait = null;
 
     @BeforeSuite
     static void setupClass() {
@@ -67,7 +67,7 @@ public class BaseTest {
     }
 
     public void provideProfileName(String randomName){
-        Webelement profileName = driver.findElement(By.cssSelector("[name='name']"));
+        WebElement profileName = driver.findElement(By.cssSelector("[name='name']"));
     }
 
     public void playList() throws InterruptedException{

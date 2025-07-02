@@ -6,6 +6,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pom.HomePage;
+import pom.LoginPage;
 
 import java.time.Duration;
 
@@ -13,21 +15,19 @@ public class LoginTests extends BaseTest {
     public void loginValidEmailPassword() {
 
 
-        @Test(enabled = true, priority = 3, description = "Login with valid email and empty password")
-        public void loginValidEmailEmptyPassword () throws InterruptedExceptioon {
+        @Test
+        public void loginValidEmailPassword(){
+            LoginPage loginPage = new LoginPage(driver);
+            HomePage homePage = new HomePage(driver);
 
-            navigateToPage();
-            provideEmail("demo@testpro.io");
-            providePassword("");
-            clickSubmit();
+            loginPage.provideEamil("Akima.gordon@testpro.io");
+            loginPage.providePassword("BabyboiAz1!");
+            loginPage.clickSubmit();
 
-            Assert.assertEquals(driver.getCurrentUrl(), url);
-            public void isAvatarDisplayed () {
-                WebElement avatarIcon = driver.findElement(By.cssSelector("img[class='avatar']"));
+
                 Assert.assertTrue(avatarIcon.isDisplayed());
             }
 
 
         }
     }
-}
